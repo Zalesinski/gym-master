@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gym Master • Logbook preview</title>
+<style>
+@font-face{font-family:Inter;src:url(web/media/inter.woff2)}*{box-sizing:border-box}
+body{margin:0;background:#e8e8e7;color:#151518;font:14px Inter,Arial,sans-serif}
+main{width:min(100%,945px);margin:auto;padding:28px 20px}
+header,nav,section,div{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between}h1{font-size:23px;margin:0;letter-spacing:-.9px}
+nav{margin:20px 0;gap:5px}
+button,a{color:inherit;font:inherit;font-weight:550;cursor:pointer;background:transparent;text-decoration:none;padding:10px 12px;border:0;border-radius:20px}
+button:hover,a:hover{background:#d7d7d7}button[aria-pressed=true]{background:#141415;color:white}
+section{max-width:435px;margin:auto}
+article{flex:1;min-width:min(100%,330px)}div{gap:9px;margin:0 0 12px}
+h2{font-size:17px;letter-spacing:-.4px;margin:0}span{font-size:12px;color:#54545b}
+iframe{box-shadow:0 12px 20px #0001;display:block;width:100%;height:clamp(670px,calc(100vh - 211px),870px);border:6px solid #252528;border-radius:34px;background:#0b0b0c}
+footer{padding-top:18px;text-align:center;color:#57575e;font-size:12px}
+@media(max-width:740px){main{padding:18px 10px}nav{margin:10px 0}article{min-width:100%}iframe{height:740px}button,a{font-size:13px;padding:10px}h1{font-size:20px}}
+</style></head>
+<body><main>
+<header><h1>Gym Master <span> / &nbsp;Logbook preview</span></h1><a href="web/index.html">Open my journal ↗</a></header>
+<nav aria-label="Preview screens"></nav>
+<section>
+<article><iframe title="Logbook preview"></iframe></article>
+</section>
+<footer>Choose a screen to reset this interactive demo. Your journal stays separate.</footer>
+</main>
+<script>
+const screens = {home:'Routines',edit:'Builder',library:'Exercises',detail:'Guide',work:'Workout',summary:'Recap',profile:'Profile',history:'History',correct:'Correction',body:'Settings'}
+const nav = document.querySelector('nav')
+function preview(page) {
+  for (const button of nav.children) button.setAttribute('aria-pressed',button.value===page)
+  document.querySelector('iframe').src='web/index.html?demo='+page
+}
+for (const [page,label] of Object.entries(screens)) {
+  const b=document.createElement('button')
+  b.value=page
+  b.textContent=label
+  b.onclick=()=>preview(page)
+  nav.append(b)
+}
+preview('work')
+</script></body></html>
