@@ -1,0 +1,13 @@
+/.tools/
+/.keys/
+/build/
+/node_modules/
+/dist/
+*.keystore
+*.jks
+*.apk
+*.idsig
+*.log
+local.properties
+.gradle/
+.idea/
